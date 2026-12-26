@@ -5,8 +5,114 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Happy 1st Love Anniversary ❤️</title>
     <link rel="stylesheet" href="style.css">
+
+    <!-- PASSWORD SCREEN CSS -->
+    <style>
+        #passwordScreen {
+            position: fixed;
+            inset: 0;
+            z-index: 999999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: linear-gradient(135deg, #180009, #65001e, #26000d);
+        }
+
+        .password-card {
+            width: 100%;
+            max-width: 420px;
+            padding: 38px 25px;
+            text-align: center;
+            color: white;
+            background: rgba(255,255,255,.10);
+            border: 1px solid rgba(255,255,255,.3);
+            border-radius: 25px;
+            box-shadow: 0 0 35px rgba(255,0,70,.4);
+            backdrop-filter: blur(15px);
+        }
+
+        .password-card .lock-icon {
+            font-size: 62px;
+            margin-bottom: 12px;
+        }
+
+        .password-card h1 {
+            color: #ffb6c9;
+            font-size: 27px;
+        }
+
+        .password-card p {
+            color: #ffe1e9;
+            margin: 14px 0;
+        }
+
+        .password-card h3 {
+            font-size: 17px;
+            margin: 24px 0 14px;
+        }
+
+        .password-card input {
+            box-sizing: border-box;
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #ff8eae;
+            border-radius: 30px;
+            outline: none;
+            text-align: center;
+            font-size: 16px;
+            margin-bottom: 18px;
+        }
+
+        .password-card button {
+            width: 100%;
+            padding: 15px;
+            border: 0;
+            border-radius: 30px;
+            background: linear-gradient(45deg, #ff1744, #ff6090);
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        #passwordError {
+            color: #ffd0dc;
+            font-weight: bold;
+            min-height: 20px;
+        }
+    </style>
 </head>
+
 <body>
+
+    <!-- PASSWORD SCREEN -->
+    <div id="passwordScreen">
+        <div class="password-card">
+
+            <div class="lock-icon">🔐</div>
+
+            <h1>Welcome To EshuVerse ❤️</h1>
+
+            <p>A Little Surprise Is Waiting For You 🌹</p>
+
+            <h3>Enter Password To Move Forward</h3>
+
+            <input
+                type="password"
+                id="sitePassword"
+                placeholder="Enter Secret Password"
+                autocomplete="off"
+            >
+
+            <button type="button" onclick="checkPassword()">
+                Unlock My Surprise ❤️
+            </button>
+
+            <p id="passwordError"></p>
+
+        </div>
+    </div>
 
     <div id="hearts"></div>
     <div id="petals"></div>
@@ -446,6 +552,39 @@
             }
         }
 
+    </script>
+
+    <!-- PASSWORD CHECK JAVASCRIPT -->
+    <script>
+        function checkPassword() {
+
+            const enteredPassword =
+                document.getElementById("sitePassword").value;
+
+            const correctPassword = "27/12/2025";
+
+            if (enteredPassword === correctPassword) {
+
+                document.getElementById("passwordScreen").style.display = "none";
+
+            } else {
+
+                document.getElementById("passwordError").textContent =
+                    "Wrong password! Please try again ❤️";
+
+                document.getElementById("sitePassword").value = "";
+
+                document.getElementById("sitePassword").focus();
+            }
+        }
+
+        document.getElementById("sitePassword").addEventListener("keydown", function(event) {
+
+            if (event.key === "Enter") {
+                checkPassword();
+            }
+
+        });
     </script>
 
 </body>
